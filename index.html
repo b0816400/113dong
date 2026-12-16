@@ -115,7 +115,7 @@
       grid-template-columns: minmax(0, 1fr);
     }
 
-    .calendar-area { padding: 28px 32px 32px; touch-action: pan-y; }
+    .calendar-area { padding: 28px 32px 32px; touch-action: pan-x pan-y; }
     .month-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 22px; }
     .month-title-group { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
     .month-heading h2 { margin: 0; font-size: 27px; letter-spacing: -1px; }
@@ -123,6 +123,43 @@
     .month-mode-toggle { display: inline-flex; flex: 0 0 auto; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 10px; background: #0d1728; }
     .month-mode-toggle button { min-height: 34px; padding: 0 10px; border: 0; border-radius: 7px; color: #a0aec0; background: transparent; font: inherit; font-size: 12px; font-weight: 600; }
     .month-mode-toggle button[aria-pressed="true"] { color: #fff; background: #7169e8; }
+    .floor-mode-view { margin-bottom: 4px; }
+    .floor-page-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .floor-page-nav button { min-width: 40px; min-height: 36px; border: 1px solid var(--line); border-radius: 8px; color: #dce5f2; background: #172438; font: inherit; font-size: 13px; font-weight: 600; }
+    .floor-page-nav button:disabled { opacity: .45; }
+    .floor-page-tabs { display: flex; flex: 1; justify-content: center; gap: 6px; }
+    .floor-page-tabs button[aria-pressed="true"] { border-color: var(--purple); color: #fff; background: #4a467b; }
+    .floor-page-viewport { overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .floor-page-viewport::-webkit-scrollbar { display: none; }
+    .floor-page-track { display: flex; align-items: flex-start; }
+    .floor-page { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
+    .floor-page-heading { margin: 0 0 10px; font-size: 18px; }
+    .floor-month-matrix { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 2px 3px; }
+    .floor-month-matrix th, .floor-month-matrix td { min-width: 0; padding: 4px 2px; border: 1px solid #29374d; border-radius: 6px; background: #172438; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+    .floor-month-matrix th:first-child, .floor-month-matrix td:first-child { width: 42px; color: #b4c0d2; font-size: 10px; font-weight: 600; }
+    .floor-month-matrix thead th { height: 46px; font-size: 11px; }
+    .floor-matrix-room-name { display: block; overflow: hidden; color: #e6ecf5; font-size: 15px; text-overflow: clip; white-space: nowrap; }
+    .floor-matrix-resident { display: block; overflow: hidden; margin-top: 3px; color: #aebbd0; font-size: 13px; font-weight: 500; text-overflow: clip; white-space: nowrap; }
+    .floor-month-matrix tbody td { height: 40px; }
+    .floor-month-cell-entries { display: grid; gap: 3px; min-width: 0; }
+    .floor-month-empty { color: #78869d; font-size: 10px; }
+    .floor-month-matrix td.has-other-income { border-color: #38b2ac; }
+    .floor-month-matrix td.has-other-income .floor-month-entry-other-income,
+    .floor-month-matrix td.has-other-income .floor-month-empty-other-income { padding: 0 3px; border-radius: 3px; color: #b8fff4; background: #12645b; }
+    .floor-month-empty-other-income { cursor: pointer; }
+    .floor-month-empty-other-income:focus-visible { outline: 2px solid #99f6e4; outline-offset: 1px; }
+    .floor-month-entry { display: flex; min-width: 0; align-items: center; justify-content: center; gap: 2px; padding: 2px 1px; border: 0; border-radius: 4px; color: #dce5f2; background: #121c2d; text-align: left; font: inherit; font-size: 15px; }
+    .floor-month-entry:hover { border-color: #7169e8; background: #1a2940; }
+    .floor-month-entry.income strong { color: #55d6a4; }
+    .floor-month-entry.expense strong { color: #ff8792; }
+    .floor-month-entry.rent { border: 1px solid #b88932; color: #ffe3a0; background: #3b321f; }
+    .floor-month-entry.rent strong { color: #ffd166; }
+    .floor-month-entry.rent.move-in-month { border-color: #4c9aff; color: #dcecff; background: #1b3554; }
+    .floor-month-entry.rent.move-in-month .floor-rent-check { color: #91caff; }
+    .floor-month-entry.rent.move-in-month strong:not(.floor-month-entry-other-income) { color: #bfdbfe; }
+    .floor-rent-check { flex: 0 0 auto; color: #ffd166; font-size: 14px; font-weight: 700; }
+    .floor-month-entry strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; }
+    .rent-badge { display: inline-block; flex: 0 0 auto; padding: 1px 4px; border: 1px solid #8a6b30; border-radius: 4px; color: #ffd166; background: #3b321f; font-size: 10px; font-weight: 700; line-height: 1.3; }
     .room-mode-view { margin-bottom: 4px; }
     .room-select-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-bottom: 12px; }
     .room-select-button { min-width: 0; min-height: 36px; padding: 5px 3px; border: 1px solid #34445b; border-radius: 8px; color: #dce5f2; background: #172438; font: inherit; font-size: 13px; font-weight: 600; }
@@ -346,6 +383,8 @@
     .event-kind-label { color: var(--muted); font-size: 11px; }
     .event-amount { font-size: 13px; font-weight: 700; }
     .event-title { margin: 5px 0 0; font-size: 13px; font-weight: 700; overflow-wrap: anywhere; }
+    .event-payment-date { margin: 5px 0 0; color: #aebbd0; font-size: 12px; line-height: 1.4; }
+    .event-rent-month { margin: 5px 0 0; color: #ffd166; font-size: 12px; line-height: 1.4; }
     .event-notes { margin: 6px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
     .delete-event {
       display: block;
@@ -402,6 +441,8 @@
     .field { display: grid; gap: 7px; margin-top: 14px; }
     .field[hidden] { display: none; }
     .field label { color: #b4c0d2; font-size: 12px; font-weight: 600; }
+    #event-rent-field label { display: flex; align-items: center; gap: 9px; cursor: pointer; }
+    #event-is-rent { width: 18px; height: 18px; margin: 0; padding: 0; accent-color: #7169e8; }
     .field input, .field textarea {
       width: 100%;
       padding: 11px 12px;
@@ -488,6 +529,17 @@
       .workspace { grid-template-columns: 1fr; }
       .calendar-area { padding: 23px 15px 25px; }
       .month-heading { flex-wrap: wrap; }
+      .month-mode-toggle { width: 100%; justify-content: space-between; }
+      .month-mode-toggle button { flex: 1 1 0; padding: 0 6px; font-size: 11px; }
+      .floor-month-matrix { border-spacing: 1px 3px; }
+      .floor-month-matrix th, .floor-month-matrix td { padding: 3px 1px; }
+      .floor-month-matrix th:first-child, .floor-month-matrix td:first-child { width: 37px; font-size: 9px; }
+      .floor-month-matrix thead th { height: 43px; }
+      .floor-matrix-room-name { font-size: 13px; }
+      .floor-matrix-resident { font-size: 11px; }
+      .floor-month-empty { font-size: 8px; }
+      .floor-month-entry, .floor-month-entry strong { font-size: 12px; }
+      .floor-rent-check { font-size: 11px; }
       .day { min-height: 70px; padding-top: 7px; }
       .event-count { font-size: 9px; }
       .history-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -647,6 +699,7 @@
           <div class="month-mode-toggle" role="group" aria-label="달력 표시 모드">
             <button id="calendar-mode-button" type="button" aria-pressed="true">달력 모드</button>
             <button id="room-mode-button" type="button" aria-pressed="false">호실 모드</button>
+            <button id="floor-mode-button" type="button" aria-pressed="false">층별모드</button>
           </div>
         </div>
         <section class="summary" aria-label="이번 달 합계">
@@ -660,6 +713,20 @@
           <p class="room-income-legend"><span aria-hidden="true">●</span>이번 달 수입이 있는 호실</p>
           <div class="room-select-grid" id="room-select-grid" role="group" aria-label="전체 또는 호실 선택"></div>
           <div class="room-card-grid" id="room-card-grid"></div>
+        </section>
+        <section class="floor-mode-view" id="floor-mode-view" aria-label="층별 최근 12개월 내역" hidden>
+          <div class="floor-page-nav" aria-label="층 페이지 이동">
+            <button id="previous-floor-page" type="button" aria-label="이전 층">‹</button>
+            <div class="floor-page-tabs" role="group" aria-label="층 선택">
+              <button type="button" data-floor-index="0" aria-pressed="true">2층</button>
+              <button type="button" data-floor-index="1" aria-pressed="false">3층</button>
+              <button type="button" data-floor-index="2" aria-pressed="false">4층</button>
+            </div>
+            <button id="next-floor-page" type="button" aria-label="다음 층">›</button>
+          </div>
+          <div class="floor-page-viewport" id="floor-page-viewport" tabindex="0" aria-label="층별 내역. 좌우로 밀어 층을 이동하세요.">
+            <div class="floor-page-track" id="floor-page-track"></div>
+          </div>
         </section>
         <button class="add-button month-events-toggle" id="month-events-toggle" type="button" aria-expanded="false" aria-controls="month-event-section">이번 달 전체 내역 보기</button>
         <section class="month-event-section" id="month-event-section" aria-labelledby="month-event-heading" hidden>
@@ -745,6 +812,19 @@
     </div>
   </dialog>
 
+  <dialog id="floor-month-dialog" aria-labelledby="floor-month-heading">
+    <div class="dialog-content">
+    <div class="agenda-header">
+      <div>
+        <p>층별 월 내역</p>
+        <h2 id="floor-month-heading"></h2>
+      </div>
+      <button class="close-dialog" id="close-floor-month-dialog" type="button">닫기</button>
+    </div>
+    <div class="event-list" id="floor-month-event-list"></div>
+    </div>
+  </dialog>
+
   <dialog id="event-dialog">
     <form class="dialog-content" id="event-form">
       <h2 id="event-form-heading">새 내역</h2>
@@ -758,6 +838,14 @@
           <option value="income">수입</option>
           <option value="expense">지출</option>
         </select>
+      </div>
+      <div class="field" id="event-rent-field" hidden>
+        <label><input id="event-is-rent" name="is-rent" type="checkbox"> 월세 입금</label>
+      </div>
+      <div class="field" id="event-rent-month-field" hidden>
+        <label for="event-rent-month">월세 대상월</label>
+        <input id="event-rent-month" name="rent-month" type="month">
+        <p class="storage-hint">입금일과 다른 달의 월세라면 해당 월을 선택해 주세요.</p>
       </div>
       <div class="field">
         <label id="event-title-label" for="event-title-button">호실</label>
@@ -866,11 +954,21 @@
     const yearLabel = document.getElementById("year-label");
     const calendarModeButton = document.getElementById("calendar-mode-button");
     const roomModeButton = document.getElementById("room-mode-button");
+    const floorModeButton = document.getElementById("floor-mode-button");
     const roomModeView = document.getElementById("room-mode-view");
     const roomSelectGrid = document.getElementById("room-select-grid");
     const roomCardGrid = document.getElementById("room-card-grid");
+    const floorModeView = document.getElementById("floor-mode-view");
+    const floorPageViewport = document.getElementById("floor-page-viewport");
+    const floorPageTrack = document.getElementById("floor-page-track");
+    const floorPageTabs = Array.from(floorModeView.querySelectorAll("[data-floor-index]"));
+    const previousFloorPageButton = document.getElementById("previous-floor-page");
+    const nextFloorPageButton = document.getElementById("next-floor-page");
     const selectedDateLabel = document.getElementById("selected-date");
     const eventList = document.getElementById("day-event-list");
+    const floorMonthDialog = document.getElementById("floor-month-dialog");
+    const floorMonthHeading = document.getElementById("floor-month-heading");
+    const floorMonthEventList = document.getElementById("floor-month-event-list");
     const monthlyIncome = document.getElementById("monthly-income");
     const monthlyExpense = document.getElementById("monthly-expense");
     const monthlyBalance = document.getElementById("monthly-balance");
@@ -939,12 +1037,22 @@
     const otherHelp = document.getElementById("other-help");
     const eventAmountInput = document.getElementById("event-amount");
     const eventAmountLabel = document.querySelector('label[for="event-amount"]');
+    const eventTypeInput = document.getElementById("event-type");
+    const eventRentField = document.getElementById("event-rent-field");
+    const eventIsRentInput = document.getElementById("event-is-rent");
+    const eventRentMonthField = document.getElementById("event-rent-month-field");
+    const eventRentMonthInput = document.getElementById("event-rent-month");
     const contentOptions = [
       "201호", "202호", "203호", "204호", "205호",
       "301호", "302호", "303호", "304호", "305호",
       "401호", "402호", "403호", "405호", "406호", "기타"
     ];
     const roomNumbers = contentOptions.filter((value) => value !== "기타");
+    const floorRooms = [
+      { label: "2층", rooms: ["201호", "202호", "203호", "204호", "205호"] },
+      { label: "3층", rooms: ["301호", "302호", "303호", "304호", "305호"] },
+      { label: "4층", rooms: ["401호", "402호", "403호", "405호", "406호"] }
+    ];
     const contractImageBucket = "thranchai-contract-images";
     const contractImageMimeTypes = new Set(["image/jpeg", "image/png", "image/webp"]);
     const contractImageMaxSize = 10 * 1024 * 1024;
@@ -960,6 +1068,7 @@
     let selectedDate = new Date(today.getFullYear(), today.getMonth(), today.getDate());
     let monthViewMode = "calendar";
     let selectedRoomView = "all";
+    let selectedFloorPage = 0;
     let monthSwipeStart = null;
     let suppressCalendarClickAt = null;
     let events = {};
@@ -1225,10 +1334,16 @@
         if (amount !== null && (!Number.isSafeInteger(amount) || amount <= 0)) {
           throw new Error("공동 달력에 올바르지 않은 금액이 있습니다.");
         }
+        const isRent = row.type === "income" && row.is_rent === true;
+        if (isRent && (typeof row.rent_month !== "string" || !/^\d{4}-(0[1-9]|1[0-2])$/.test(row.rent_month))) {
+          throw new Error("공동 달력에 올바르지 않은 월세 대상월이 있습니다.");
+        }
         const entry = {
           id: String(row.id),
           title: String(row.title),
           type: row.type,
+          isRent,
+          rentMonth: isRent ? row.rent_month : null,
           notes: String(row.notes || "")
         };
         if (amount !== null) entry.amount = amount;
@@ -1285,7 +1400,7 @@
       const loadId = ++activeLoad;
       const { data, error } = await supabaseClient
         .from("shared_calendar_entries")
-        .select("id, entry_date, title, type, amount, notes")
+        .select("id, entry_date, title, type, amount, notes, is_rent, rent_month")
         .order("entry_date", { ascending: true });
       if (error) throw error;
       if (!Array.isArray(data)) throw new Error("공동 달력에서 내역 목록을 받지 못했습니다.");
@@ -1433,7 +1548,7 @@
         });
         const { data, error } = await client
           .from("shared_calendar_entries")
-          .select("id, entry_date, title, type, amount, notes")
+          .select("id, entry_date, title, type, amount, notes, is_rent, rent_month")
           .order("entry_date", { ascending: true });
         if (error) throw error;
         if (!Array.isArray(data)) throw new Error("공동 달력에서 내역 목록을 받지 못했습니다.");
@@ -1753,6 +1868,10 @@
             title: String(entry.title || "기타"),
             type: entry.type === "income" ? "income" : "expense",
             amount: Number.isSafeInteger(amount) && amount > 0 ? amount : null,
+            is_rent: entry.type === "income" && entry.isRent === true,
+            rent_month: entry.type === "income" && entry.isRent === true
+              ? entry.rentMonth || key.slice(0, 7)
+              : null,
             notes: String(entry.notes || "")
           });
         });
@@ -2073,6 +2192,7 @@
           kind.textContent = !hasAmount
             ? "메모"
             : `${event.type === "income" ? "수입" : "지출"} ${event.type === "income" ? "+" : "−"}${formatWon(event.amount)}`;
+          if (event.isRent) kind.append(createRentBadge());
           entry.append(dateLabel, kind);
 
           const details = [];
@@ -2098,17 +2218,298 @@
       });
     }
 
+    function updateFloorPageNavigation() {
+      floorPageTabs.forEach((button, index) => {
+        button.setAttribute("aria-pressed", String(index === selectedFloorPage));
+      });
+      previousFloorPageButton.disabled = selectedFloorPage === 0;
+      nextFloorPageButton.disabled = selectedFloorPage === floorRooms.length - 1;
+    }
+
+    function setSelectedFloorPage(index, behavior = "smooth") {
+      selectedFloorPage = Math.max(0, Math.min(floorRooms.length - 1, index));
+      const pageWidth = floorPageViewport.clientWidth;
+      if (pageWidth) {
+        floorPageViewport.scrollTo({ left: selectedFloorPage * pageWidth, behavior });
+      }
+      updateFloorPageNavigation();
+    }
+
+    function fitFloorContent() {
+      floorPageTrack.querySelectorAll(".floor-month-entry strong, .floor-matrix-room-name, .floor-matrix-resident").forEach((text) => {
+        text.style.fontSize = "";
+        const maxFontSize = Math.floor(parseFloat(getComputedStyle(text).fontSize));
+        for (let fontSize = maxFontSize; fontSize >= 6; fontSize -= 1) {
+          text.style.fontSize = `${fontSize}px`;
+          if (text.scrollWidth <= text.clientWidth) break;
+        }
+      });
+    }
+
+    function formatMonthLabel(value) {
+      const [year, month] = value.split("-").map(Number);
+      return `${year}년 ${month}월`;
+    }
+
+    function openFloorMonthDetails(roomNumber, monthValue) {
+      floorMonthHeading.textContent = `${roomNumber} · ${formatMonthLabel(monthValue)} 내역`;
+      floorMonthEventList.replaceChildren();
+      const records = [];
+      Object.entries(events).forEach(([date, dayEvents]) => {
+        if (!Array.isArray(dayEvents)) return;
+        dayEvents.forEach((event) => {
+          if (event.title !== roomNumber) return;
+          if (date.slice(0, 7) === monthValue || (event.isRent && event.rentMonth === monthValue)) {
+            records.push({ date, event });
+          }
+        });
+      });
+      records.sort((left, right) => left.date.localeCompare(right.date));
+
+      if (!records.length) {
+        const empty = document.createElement("p");
+        empty.className = "empty-state";
+        empty.textContent = "선택한 월에 내역이 없습니다.";
+        floorMonthEventList.append(empty);
+      }
+
+      records.forEach(({ date, event }) => {
+        const [year, month, day] = date.split("-").map(Number);
+        const dateLabel = new Intl.DateTimeFormat("ko-KR", {
+          year: "numeric", month: "long", day: "numeric", weekday: "short"
+        }).format(new Date(year, month - 1, day));
+        const card = document.createElement("article");
+        card.className = `event-card${event.type === "income" ? " income" : ""}`;
+        const kind = document.createElement("div");
+        kind.className = "event-kind";
+        const kindLabel = document.createElement("span");
+        kindLabel.className = "event-kind-label";
+        kindLabel.textContent = !Number.isSafeInteger(event.amount)
+          ? "메모"
+          : event.type === "income" ? "수입" : "지출";
+        kind.append(kindLabel);
+        if (event.isRent) kind.append(createRentBadge());
+        if (Number.isSafeInteger(event.amount)) {
+          const amount = document.createElement("strong");
+          amount.className = `event-amount ${event.type === "income" ? "amount-income" : "amount-expense"}`;
+          amount.textContent = `${event.type === "income" ? "+" : "−"}${formatWon(event.amount)}`;
+          kind.append(amount);
+        }
+        card.append(kind);
+
+        const title = document.createElement("h3");
+        title.className = "event-title";
+        title.textContent = event.title;
+        card.append(title);
+        const dateElement = document.createElement("p");
+        dateElement.className = "history-date";
+        dateElement.textContent = event.type === "income" ? `입금일 ${dateLabel}` : dateLabel;
+        card.append(dateElement);
+        if (event.isRent) {
+          const targetMonth = document.createElement("p");
+          targetMonth.className = "event-rent-month";
+          targetMonth.textContent = `월세 대상월 ${formatMonthLabel(event.rentMonth)}`;
+          card.append(targetMonth);
+        }
+        if (event.notes) {
+          const notes = document.createElement("p");
+          notes.className = "event-notes";
+          notes.textContent = event.notes;
+          card.append(notes);
+        }
+        const detailsButton = document.createElement("button");
+        detailsButton.className = "edit-event";
+        detailsButton.type = "button";
+        detailsButton.textContent = "날짜별 상세";
+        detailsButton.addEventListener("click", () => {
+          floorMonthDialog.close();
+          selectedDate = new Date(year, month - 1, day);
+          render();
+          downloadLocalDataButton.hidden = countRecords(localEventsToImport) === 0;
+          dayDialog.showModal();
+        });
+        const actions = document.createElement("div");
+        actions.className = "event-actions";
+        actions.append(detailsButton);
+        card.append(actions);
+        floorMonthEventList.append(card);
+      });
+      floorMonthDialog.showModal();
+    }
+
+    function renderFloorView() {
+      const monthKeys = Array.from({ length: 12 }, (_, index) =>
+        monthKey(new Date(visibleMonth.getFullYear(), visibleMonth.getMonth() - index, 1)));
+
+      const entriesByRoomAndMonth = new Map();
+      const otherIncomesByRoomAndMonth = new Map();
+      Object.entries(events).forEach(([date, dayEvents]) => {
+        if (!Array.isArray(dayEvents)) return;
+        dayEvents.forEach((event) => {
+          if (event.type !== "income" || !roomNumbers.includes(event.title)) return;
+          const transactionMonth = date.slice(0, 7);
+          const month = event.isRent ? event.rentMonth : transactionMonth;
+          if (!monthKeys.includes(month)) return;
+          const entriesByRoom = event.isRent ? entriesByRoomAndMonth : otherIncomesByRoomAndMonth;
+          if (!entriesByRoom.has(event.title)) entriesByRoom.set(event.title, new Map());
+          const monthlyEntries = entriesByRoom.get(event.title);
+          if (!monthlyEntries.has(month)) monthlyEntries.set(month, []);
+          monthlyEntries.get(month).push({ date, event });
+        });
+      });
+
+      floorPageTrack.replaceChildren();
+      floorRooms.forEach(({ label, rooms }) => {
+        const page = document.createElement("section");
+        page.className = "floor-page";
+        page.setAttribute("aria-label", `${label} 호실`);
+        const heading = document.createElement("h3");
+        heading.className = "floor-page-heading";
+        heading.textContent = `${label} · ${rooms.length}개 호실`;
+        page.append(heading);
+
+        const table = document.createElement("table");
+        table.className = "floor-month-matrix";
+        const tableHead = document.createElement("thead");
+        const headerRow = document.createElement("tr");
+        const monthHeading = document.createElement("th");
+        monthHeading.scope = "col";
+        monthHeading.textContent = "월";
+        headerRow.append(monthHeading);
+        rooms.forEach((roomNumber) => {
+          const roomHeading = document.createElement("th");
+          roomHeading.scope = "col";
+          const roomName = document.createElement("span");
+          roomName.className = "floor-matrix-room-name";
+          roomName.textContent = roomNumber;
+          roomHeading.append(roomName);
+          const residentName = roomProfiles[roomNumber]?.residentName;
+          if (residentName) {
+            const resident = document.createElement("span");
+            resident.className = "floor-matrix-resident";
+            resident.textContent = residentName;
+            roomHeading.append(resident);
+          }
+          headerRow.append(roomHeading);
+        });
+        tableHead.append(headerRow);
+        table.append(tableHead);
+
+        const tableBody = document.createElement("tbody");
+        monthKeys.forEach((monthKeyValue) => {
+          const [year, month] = monthKeyValue.split("-").map(Number);
+          const row = document.createElement("tr");
+          const monthHeading = document.createElement("th");
+          monthHeading.scope = "row";
+          monthHeading.textContent = `${String(year).slice(-2)}.${pad(month)}`;
+          row.append(monthHeading);
+
+          rooms.forEach((roomNumber) => {
+            const cell = document.createElement("td");
+            const entries = document.createElement("div");
+            entries.className = "floor-month-cell-entries";
+            const records = entriesByRoomAndMonth.get(roomNumber)?.get(monthKeyValue) || [];
+            const otherIncomeRecords = otherIncomesByRoomAndMonth.get(roomNumber)?.get(monthKeyValue) || [];
+            if (!records.length && !otherIncomeRecords.length) {
+              const empty = document.createElement("span");
+              empty.className = "floor-month-empty";
+              empty.textContent = "—";
+              entries.append(empty);
+            } else {
+              if (otherIncomeRecords.length) cell.classList.add("has-other-income");
+              if (!records.length) {
+                const empty = document.createElement("span");
+                empty.className = "floor-month-empty floor-month-empty-other-income";
+                empty.textContent = "—";
+                empty.tabIndex = 0;
+                empty.setAttribute("role", "button");
+                empty.setAttribute("aria-label", `${formatMonthLabel(monthKeyValue)}, ${roomNumber}, 월세 외 수입 ${otherIncomeRecords.length}건. 상세 내역 보기`);
+                empty.title = `월세 외 수입 ${otherIncomeRecords.length}건 · 눌러서 내역 보기`;
+                const openDetails = () => openFloorMonthDetails(roomNumber, monthKeyValue);
+                empty.addEventListener("click", openDetails);
+                empty.addEventListener("keydown", (event) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    openDetails();
+                  }
+                });
+                entries.append(empty);
+              }
+              records.sort((left, right) => left.date.localeCompare(right.date));
+              records.forEach(({ date, event }) => {
+                const dateParts = date.split("-").map(Number);
+                const dateObject = new Date(dateParts[0], dateParts[1] - 1, dateParts[2]);
+                const entry = document.createElement("button");
+                entry.type = "button";
+                const isMoveInMonth = event.isRent && roomProfiles[roomNumber]?.moveInDate?.slice(0, 7) === monthKeyValue;
+                entry.className = `floor-month-entry ${Number.isSafeInteger(event.amount) ? event.type : "memo"}${event.isRent ? " rent" : ""}${isMoveInMonth ? " move-in-month" : ""}`;
+                const rentCheck = document.createElement("span");
+                rentCheck.className = "floor-rent-check";
+                rentCheck.textContent = "✓";
+                rentCheck.setAttribute("aria-label", "월세 체크");
+                const amountText = document.createElement("strong");
+                if (otherIncomeRecords.length) amountText.classList.add("floor-month-entry-other-income");
+                amountText.textContent = Number.isSafeInteger(event.amount)
+                  ? `${event.type === "income" ? "+" : "−"}${formatTenThousandWon(event.amount)}`
+                  : (event.notes || "메모");
+                entry.append(rentCheck, amountText);
+                entry.title = `${roomNumber} ${formatMonthLabel(monthKeyValue)} 월세 · 입금일 ${date}`;
+                if (isMoveInMonth) entry.title += " · 입주월";
+                if (otherIncomeRecords.length) entry.title += ` · 월세 외 수입 ${otherIncomeRecords.length}건 포함. 강조된 금액 배경을 눌러 월 상세 보기`;
+                if (event.notes) entry.title += ` · ${event.notes}`;
+                entry.setAttribute("aria-label", `${formatMonthLabel(monthKeyValue)} 월세, ${roomNumber}, 입금일 ${date}, ${amountText.textContent}.${isMoveInMonth ? " 입주월." : ""}${otherIncomeRecords.length ? ` 월세 외 수입 ${otherIncomeRecords.length}건 포함.` : ""} 날짜별 내역 보기`);
+                entry.addEventListener("click", (clickEvent) => {
+                  if (otherIncomeRecords.length && clickEvent.target === amountText) {
+                    openFloorMonthDetails(roomNumber, monthKeyValue);
+                    return;
+                  }
+                  selectedDate = dateObject;
+                  render();
+                  downloadLocalDataButton.hidden = countRecords(localEventsToImport) === 0;
+                  dayDialog.showModal();
+                });
+                entries.append(entry);
+              });
+            }
+            cell.append(entries);
+            row.append(cell);
+          });
+          tableBody.append(row);
+        });
+        table.append(tableBody);
+        page.append(table);
+        floorPageTrack.append(page);
+      });
+
+      updateFloorPageNavigation();
+      const pageWidth = floorPageViewport.clientWidth;
+      if (pageWidth) floorPageViewport.scrollLeft = selectedFloorPage * pageWidth;
+      if (!floorModeView.hidden) fitFloorContent();
+    }
+
     function setMonthViewMode(mode) {
       monthViewMode = mode;
       const isCalendarMode = mode === "calendar";
+      const isRoomMode = mode === "room";
+      const isFloorMode = mode === "floor";
       calendarModeButton.setAttribute("aria-pressed", String(isCalendarMode));
-      roomModeButton.setAttribute("aria-pressed", String(!isCalendarMode));
+      roomModeButton.setAttribute("aria-pressed", String(isRoomMode));
+      floorModeButton.setAttribute("aria-pressed", String(isFloorMode));
       weekdayRow.hidden = !isCalendarMode;
       calendarGrid.hidden = !isCalendarMode;
-      roomModeView.hidden = isCalendarMode;
+      roomModeView.hidden = !isRoomMode;
+      floorModeView.hidden = !isFloorMode;
       monthEventsToggle.hidden = !isCalendarMode;
       monthEventSection.hidden = !isCalendarMode || monthEventsToggle.getAttribute("aria-expanded") !== "true";
       render();
+    }
+
+    function createRentBadge() {
+      const badge = document.createElement("span");
+      badge.className = "rent-badge";
+      badge.textContent = "월세";
+      badge.setAttribute("aria-label", "월세 입금");
+      return badge;
     }
 
     function renderMonthEvents() {
@@ -2151,6 +2552,7 @@
         kindLabel.className = "event-kind-label";
         kindLabel.textContent = hasAmount ? (isIncome ? "수입" : "지출") : "메모";
         kind.append(kindLabel);
+        if (event.isRent) kind.append(createRentBadge());
         if (hasAmount) {
           const amount = document.createElement("strong");
           amount.className = `event-amount ${isIncome ? "amount-income" : "amount-expense"}`;
@@ -2158,6 +2560,12 @@
           kind.append(amount);
         }
         card.append(kind);
+        if (event.isRent) {
+          const targetMonth = document.createElement("p");
+          targetMonth.className = "event-rent-month";
+          targetMonth.textContent = `월세 대상월 ${formatMonthLabel(event.rentMonth)}`;
+          card.append(targetMonth);
+        }
 
         const title = document.createElement("h3");
         title.className = "event-title";
@@ -2395,6 +2803,7 @@
         kindLabel.className = "event-kind-label";
         kindLabel.textContent = isMemo ? "메모" : event.type === "income" ? "수입" : "지출";
         kind.append(kindLabel);
+        if (event.isRent) kind.append(createRentBadge());
         if (!isMemo) {
           const amount = document.createElement("strong");
           amount.className = `event-amount ${event.type === "income" ? "amount-income" : "amount-expense"}`;
@@ -2402,6 +2811,12 @@
           kind.append(amount);
         }
         card.append(kind);
+        if (event.isRent) {
+          const targetMonth = document.createElement("p");
+          targetMonth.className = "event-rent-month";
+          targetMonth.textContent = `월세 대상월 ${formatMonthLabel(event.rentMonth)}`;
+          card.append(targetMonth);
+        }
 
         const title = document.createElement("h3");
         title.className = "event-title";
@@ -2423,6 +2838,9 @@
       }).format(selectedDate);
       eventList.replaceChildren();
       const dayEvents = Array.isArray(events[dateKey(selectedDate)]) ? events[dateKey(selectedDate)] : [];
+      const paymentDateLabel = new Intl.DateTimeFormat("ko-KR", {
+        year: "numeric", month: "long", day: "numeric"
+      }).format(selectedDate);
 
       if (!dayEvents.length) {
         const empty = document.createElement("p");
@@ -2441,6 +2859,7 @@
           kindLabel.className = "event-kind-label";
           kindLabel.textContent = event.type === "income" ? "수입" : event.type === "expense" ? "지출" : "기존 일정";
           kind.append(kindLabel);
+          if (event.isRent) kind.append(createRentBadge());
           if (Number.isSafeInteger(event.amount)) {
             const amount = document.createElement("strong");
             amount.className = `event-amount ${event.type === "income" ? "amount-income" : "amount-expense"}`;
@@ -2459,6 +2878,18 @@
           title.append(resident);
         }
         card.append(title);
+        if (event.type === "income") {
+          const paymentDate = document.createElement("p");
+          paymentDate.className = "event-payment-date";
+          paymentDate.textContent = `입금일 ${paymentDateLabel}`;
+          card.append(paymentDate);
+        }
+        if (event.isRent) {
+          const targetMonth = document.createElement("p");
+          targetMonth.className = "event-rent-month";
+          targetMonth.textContent = `월세 대상월 ${formatMonthLabel(event.rentMonth)}`;
+          card.append(targetMonth);
+        }
         const profileDetails = getRoomProfileDetails(event.title);
         if (profileDetails.length) {
           const details = document.createElement("p");
@@ -2493,8 +2924,8 @@
       });
     }
 
-    function openEditDialog(event) {
-      editingEvent = { key: dateKey(selectedDate), event };
+    function openEditDialog(event, eventKey = dateKey(selectedDate)) {
+      editingEvent = { key: eventKey, event };
       eventForm.reset();
       eventDateInput.value = editingEvent.key;
       eventForm.elements.type.value = event.type;
@@ -2503,6 +2934,11 @@
       setContentOptionDisplay(eventTitleValue, selectedTitle);
       otherTitleInput.value = selectedTitle === "기타" && event.title !== "기타" ? event.title : "";
       eventAmountInput.value = Number.isSafeInteger(event.amount) ? String(event.amount / 10000) : "";
+      eventIsRentInput.checked = event.type === "income" && event.isRent === true;
+      eventRentMonthInput.value = event.rentMonth || editingEvent.key.slice(0, 7);
+      eventRentMonthInput.dataset.customized = String(
+        event.isRent === true && event.rentMonth !== editingEvent.key.slice(0, 7)
+      );
       eventForm.elements.notes.value = event.notes || "";
       eventTitleMenu.querySelectorAll(".content-option").forEach((option) => {
         option.setAttribute("aria-selected", String(option.dataset.value === selectedTitle));
@@ -2512,6 +2948,7 @@
       closeContentMenu();
       eventValidationMessage.hidden = true;
       updateOtherTitleField();
+      updateRentField();
       eventDialog.showModal();
       eventTitleButton.focus();
     }
@@ -2519,13 +2956,20 @@
     function render() {
       renderCalendar();
       renderRoomView();
+      renderFloorView();
       renderAgenda();
       if (!historySection.hidden) renderHistory();
     }
 
     async function deleteEvent(id) {
       const key = dateKey(selectedDate);
+      const previousEvents = events[key];
+      const previousEventIndex = (previousEvents || []).findIndex((entry) => entry.id === id);
+      const previousEvent = previousEventIndex >= 0 ? previousEvents[previousEventIndex] : null;
       storageMessage.hidden = true;
+      events[key] = (previousEvents || []).filter((entry) => entry.id !== id);
+      if (!events[key].length) delete events[key];
+      render();
       try {
         const { data, error } = await supabaseClient
           .from("shared_calendar_entries")
@@ -2534,11 +2978,23 @@
           .select("id");
         if (error) throw error;
         if (!Array.isArray(data) || !data.length) throw new Error("내역이 삭제되지 않았습니다. 새로고침 후 다시 확인해 주세요.");
+        activeLoad += 1;
         events[key] = (events[key] || []).filter((entry) => entry.id !== id);
         if (!events[key].length) delete events[key];
         render();
         setConnectionStatus("내역을 삭제했습니다.");
       } catch (error) {
+        try {
+          await refreshSharedEvents();
+        } catch (refreshError) {
+          if (previousEvent && !(events[key] || []).some((entry) => entry.id === id)) {
+            const restoredEvents = [...(events[key] || [])];
+            restoredEvents.splice(Math.min(previousEventIndex, restoredEvents.length), 0, previousEvent);
+            events[key] = restoredEvents;
+          }
+          render();
+          console.error("삭제 실패 후 공동 달력 상태 복구 실패:", refreshError);
+        }
         storageMessage.hidden = false;
         storageMessage.textContent = `내역을 삭제하지 못했습니다: ${error.message}`;
         console.error("공동 달력 내역 삭제 실패:", error);
@@ -2552,6 +3008,20 @@
 
     document.getElementById("previous-month").addEventListener("click", () => changeVisibleMonth(-1));
     document.getElementById("next-month").addEventListener("click", () => changeVisibleMonth(1));
+    previousFloorPageButton.addEventListener("click", () => setSelectedFloorPage(selectedFloorPage - 1));
+    nextFloorPageButton.addEventListener("click", () => setSelectedFloorPage(selectedFloorPage + 1));
+    floorPageTabs.forEach((button) => {
+      button.addEventListener("click", () => setSelectedFloorPage(Number(button.dataset.floorIndex)));
+    });
+    floorPageViewport.addEventListener("scroll", () => {
+      const pageWidth = floorPageViewport.clientWidth;
+      if (!pageWidth) return;
+      selectedFloorPage = Math.max(0, Math.min(
+        floorRooms.length - 1,
+        Math.round(floorPageViewport.scrollLeft / pageWidth)
+      ));
+      updateFloorPageNavigation();
+    }, { passive: true });
 
     function beginMonthSwipe(x, y) {
       monthSwipeStart = { x, y };
@@ -2575,6 +3045,10 @@
 
     calendarShell.addEventListener("touchstart", (event) => {
       if (!event.target.closest(".calendar-area, .topbar")) return;
+      if (event.target.closest("#floor-mode-view")) {
+        monthSwipeStart = null;
+        return;
+      }
       if (event.touches.length !== 1) {
         monthSwipeStart = null;
         return;
@@ -2592,6 +3066,10 @@
     calendarShell.addEventListener("pointerdown", (event) => {
       if (!event.isPrimary || event.button !== 0 || event.pointerType !== "pen") return;
       if (!event.target.closest(".calendar-area, .topbar")) return;
+      if (event.target.closest("#floor-mode-view")) {
+        monthSwipeStart = null;
+        return;
+      }
       beginMonthSwipe(event.clientX, event.clientY);
     });
     calendarShell.addEventListener("pointerup", (event) => {
@@ -2609,6 +3087,7 @@
     }, true);
     calendarModeButton.addEventListener("click", () => setMonthViewMode("calendar"));
     roomModeButton.addEventListener("click", () => setMonthViewMode("room"));
+    floorModeButton.addEventListener("click", () => setMonthViewMode("floor"));
     monthEventsToggle.addEventListener("click", () => {
       const shouldShow = monthEventSection.hidden;
       monthEventSection.hidden = !shouldShow;
@@ -2673,6 +3152,8 @@
       editingEvent = null;
       eventForm.reset();
       eventDateInput.value = dateKey(entryDate);
+      eventRentMonthInput.value = eventDateInput.value.slice(0, 7);
+      eventRentMonthInput.dataset.customized = "false";
       const selectedTitle = contentOptions.includes(roomName) ? roomName : "";
       eventTitleSelect.value = selectedTitle;
       if (selectedTitle) setContentOptionDisplay(eventTitleValue, selectedTitle);
@@ -2689,6 +3170,7 @@
       closeContentMenu();
       eventValidationMessage.hidden = true;
       updateOtherTitleField();
+      updateRentField();
       eventDialog.showModal();
       eventTitleButton.focus();
     }
@@ -2696,6 +3178,10 @@
     document.getElementById("close-day-dialog").addEventListener("click", () => dayDialog.close());
     dayDialog.addEventListener("click", (event) => {
       if (event.target === dayDialog) dayDialog.close();
+    });
+    document.getElementById("close-floor-month-dialog").addEventListener("click", () => floorMonthDialog.close());
+    floorMonthDialog.addEventListener("click", (event) => {
+      if (event.target === floorMonthDialog) floorMonthDialog.close();
     });
     function updateOtherTitleField() {
       const isOther = eventTitleSelect.value === "기타";
@@ -2705,6 +3191,18 @@
       otherTitleInput.required = false;
       eventAmountInput.required = !isOther && !editingMemo;
       eventAmountLabel.textContent = isOther || editingMemo ? "금액 (만원, 선택)" : "금액 (만원)";
+    }
+
+    function updateRentField() {
+      const isIncome = eventTypeInput.value === "income";
+      const isRent = isIncome && eventIsRentInput.checked;
+      eventRentField.hidden = !isIncome;
+      if (!isIncome) eventIsRentInput.checked = false;
+      eventRentMonthField.hidden = !isRent;
+      eventRentMonthInput.required = isRent;
+      if (isRent && !eventRentMonthInput.value) {
+        eventRentMonthInput.value = eventDateInput.value.slice(0, 7);
+      }
     }
 
     function positionContentMenu() {
@@ -2804,6 +3302,7 @@
       }
     });
     window.addEventListener("resize", () => {
+      if (!floorModeView.hidden) fitFloorContent();
       if (!eventTitleMenu.hidden) positionContentMenu();
     });
     eventDialog.addEventListener("scroll", () => {
@@ -2814,6 +3313,16 @@
     });
     eventForm.addEventListener("change", () => {
       eventValidationMessage.hidden = true;
+    });
+    eventTypeInput.addEventListener("change", updateRentField);
+    eventIsRentInput.addEventListener("change", updateRentField);
+    eventDateInput.addEventListener("change", () => {
+      if (eventRentMonthInput.dataset.customized !== "true") {
+        eventRentMonthInput.value = eventDateInput.value.slice(0, 7);
+      }
+    });
+    eventRentMonthInput.addEventListener("input", () => {
+      eventRentMonthInput.dataset.customized = "true";
     });
     document.getElementById("cancel-event").addEventListener("click", () => eventDialog.close());
     eventDialog.addEventListener("click", (event) => {
@@ -2862,6 +3371,12 @@
         eventAmountInput.focus();
         return;
       }
+      if (eventIsRentInput.checked && (!Number.isSafeInteger(amount) || amount <= 0)) {
+        eventValidationMessage.textContent = "월세 입금으로 표시하려면 금액을 입력해 주세요.";
+        eventValidationMessage.hidden = false;
+        eventAmountInput.focus();
+        return;
+      }
       const key = eventDateInput.value;
       if (!/^\d{4}-\d{2}-\d{2}$/.test(key) || Number.isNaN(new Date(`${key}T00:00:00`).getTime())) {
         eventValidationMessage.textContent = "올바른 날짜를 선택해 주세요.";
@@ -2869,11 +3384,21 @@
         eventDateInput.focus();
         return;
       }
+      const isRent = String(formData.get("type")) === "income" && eventIsRentInput.checked;
+      const rentMonth = eventRentMonthInput.value;
+      if (isRent && !/^\d{4}-(0[1-9]|1[0-2])$/.test(rentMonth)) {
+        eventValidationMessage.textContent = "월세 대상월을 선택해 주세요.";
+        eventValidationMessage.hidden = false;
+        eventRentMonthInput.focus();
+        return;
+      }
       const currentEdit = editingEvent;
       const newEvent = {
         id: currentEdit ? currentEdit.event.id : `${Date.now()}-${Math.random().toString(36).slice(2)}`,
         title: selectedTitle === "기타" ? otherTitle || "기타" : selectedTitle,
         type: String(formData.get("type")),
+        isRent,
+        rentMonth: isRent ? rentMonth : null,
         notes
       };
       if (amount !== null) newEvent.amount = amount;
@@ -2885,6 +3410,8 @@
           entry_date: key,
           title: newEvent.title,
           type: newEvent.type,
+          is_rent: newEvent.isRent,
+          rent_month: newEvent.rentMonth,
           amount: newEvent.amount ?? null,
           notes: newEvent.notes
         };
@@ -2924,8 +3451,13 @@
       }
     });
 
+    window.addEventListener("beforeunload", (event) => {
+      event.preventDefault();
+      event.returnValue = "";
+    });
+
     void updateFileUploadDate();
-    render();
+    setMonthViewMode("floor");
     const startupConfig = loadDatabaseConfig();
     if (startupConfig) {
       databaseUrlInput.value = startupConfig.url;
