@@ -3462,6 +3462,22 @@
       event.returnValue = "";
     });
 
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    history.replaceState({ calendarExitGuard: true }, "", location.href);
+    history.pushState({ calendarExitGuard: true }, "", location.href);
+    let exitGuardHandling = false;
+    window.addEventListener("popstate", () => {
+      if (exitGuardHandling) return;
+      exitGuardHandling = true;
+      const shouldLeave = window.confirm("뜨란채113동에서 나가시겠습니까?");
+      if (shouldLeave) {
+        history.back();
+      } else {
+        history.pushState({ calendarExitGuard: true }, "", location.href);
+      }
+      exitGuardHandling = false;
+    });
+
     void updateFileUploadDate();
     setMonthViewMode("floor");
     const startupConfig = loadDatabaseConfig();
