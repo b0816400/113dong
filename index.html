@@ -143,6 +143,7 @@
     .floor-month-matrix tbody td { height: 40px; }
     .floor-month-cell-entries { display: grid; gap: 3px; min-width: 0; }
     .floor-month-empty { color: #78869d; font-size: 10px; }
+     .floor-month-empty[role="button"], .empty-floor-month { cursor: pointer; }
     .floor-month-matrix td.has-other-income { border-color: #38b2ac; }
     .floor-month-matrix td.has-other-income .floor-month-entry-other-income,
     .floor-month-matrix td.has-other-income .floor-month-empty-other-income { padding: 0 3px; border-radius: 3px; color: #b8fff4; background: #12645b; }
@@ -825,6 +826,17 @@
     </div>
   </dialog>
 
+  <dialog id="exit-dialog" aria-labelledby="exit-dialog-heading">
+    <div class="dialog-content">
+      <h2 id="exit-dialog-heading">뜨란채113동에서 나갈까요?</h2>
+      <p style="margin: 0 0 20px; color: #b4c0d2; font-size: 14px; line-height: 1.6;">확인하면 달력을 종료하고 나갑니다.</p>
+      <div style="display: flex; justify-content: flex-end; gap: 8px;">
+        <button class="close-dialog" id="cancel-exit" type="button">취소</button>
+        <button class="save-button" id="confirm-exit" type="button" style="margin: 0;">나가기</button>
+      </div>
+    </div>
+  </dialog>
+
   <dialog id="event-dialog">
     <form class="dialog-content" id="event-form">
       <h2 id="event-form-heading">새 내역</h2>
@@ -969,6 +981,7 @@
     const floorMonthDialog = document.getElementById("floor-month-dialog");
     const floorMonthHeading = document.getElementById("floor-month-heading");
     const floorMonthEventList = document.getElementById("floor-month-event-list");
+    const exitDialog = document.getElementById("exit-dialog");
     const monthlyIncome = document.getElementById("monthly-income");
     const monthlyExpense = document.getElementById("monthly-expense");
     const monthlyBalance = document.getElementById("monthly-balance");
@@ -2417,6 +2430,25 @@
               const empty = document.createElement("span");
               empty.className = "floor-month-empty";
               empty.textContent = "—";
+              empty.tabIndex = 0;
+              empty.setAttribute("role", "button");
+              empty.setAttribute("aria-label", `${formatMonthLabel(monthKeyValue)}, ${roomNumber}, 내역 추가`);
+              empty.title = "눌러서 내역 추가";
+              const openAdd = () => {
+                const [year, month] = monthKeyValue.split("-").map(Number);
+                openAddEventDialog(roomNumber, new Date(year, month - 1, 1));
+              };
+              empty.addEventListener("click", openAdd);
+              empty.addEventListener("keydown", (event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
+                  openAdd();
+                }
+              });
+              cell.classList.add("empty-floor-month");
+              cell.addEventListener("click", (event) => {
+                if (!event.target.closest("button, [role='button']")) openAdd();
+              });
               entries.append(empty);
             } else {
               if (otherIncomeRecords.length) cell.classList.add("has-other-income");
@@ -3457,25 +3489,26 @@
       }
     });
 
-    window.addEventListener("beforeunload", (event) => {
-      event.preventDefault();
-      event.returnValue = "";
-    });
-
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     history.replaceState({ calendarExitGuard: true }, "", location.href);
     history.pushState({ calendarExitGuard: true }, "", location.href);
-    let exitGuardHandling = false;
+    let exitConfirmed = false;
     window.addEventListener("popstate", () => {
-      if (exitGuardHandling) return;
-      exitGuardHandling = true;
-      const shouldLeave = window.confirm("뜨란채113동에서 나가시겠습니까?");
-      if (shouldLeave) {
-        history.back();
-      } else {
-        history.pushState({ calendarExitGuard: true }, "", location.href);
-      }
-      exitGuardHandling = false;
+      if (exitConfirmed) return;
+      if (!exitDialog.open) exitDialog.showModal();
+    });
+    const cancelExit = () => {
+      exitDialog.close();
+      if (history.length > 1) history.forward();
+    };
+    document.getElementById("cancel-exit").addEventListener("click", cancelExit);
+    document.getElementById("confirm-exit").addEventListener("click", () => {
+      exitConfirmed = true;
+      exitDialog.close();
+      history.back();
+    });
+    exitDialog.addEventListener("click", (event) => {
+      if (event.target === exitDialog) cancelExit();
     });
 
     void updateFileUploadDate();
